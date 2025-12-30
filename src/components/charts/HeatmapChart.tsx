@@ -1,5 +1,3 @@
-// src/components/charts/HeatMapChart.tsx
-
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, ViewStyle } from 'react-native';
 import { colors, spacing, typography, borderRadius } from '../../theme/theme';
@@ -54,7 +52,6 @@ export const HeatMapChart: React.FC<HeatMapChartProps> = ({
         contentContainerStyle={styles.scrollContent}
       >
         <View>
-          {/* Header Row */}
           <View style={styles.headerRow}>
             <View style={[styles.headerCell, { width: cellSize, height: cellSize }]} />
             {columnLabels.map((label, index) => (
@@ -69,10 +66,8 @@ export const HeatMapChart: React.FC<HeatMapChartProps> = ({
             ))}
           </View>
 
-          {/* Data Rows */}
           {rowLabels.map((rowLabel, rowIndex) => (
             <View key={rowIndex} style={styles.row}>
-              {/* Row Label */}
               <View
                 style={[styles.rowLabelCell, { width: cellSize, height: cellSize }]}
               >
@@ -81,7 +76,6 @@ export const HeatMapChart: React.FC<HeatMapChartProps> = ({
                 </Text>
               </View>
 
-              {/* Data Cells */}
               {columnLabels.map((_, colIndex) => {
                 const cell = getCell(rowIndex, colIndex);
                 return (
@@ -113,7 +107,6 @@ export const HeatMapChart: React.FC<HeatMapChartProps> = ({
         </View>
       </ScrollView>
 
-      {/* Legend */}
       {legend && legend.length > 0 && (
         <View style={styles.legend}>
           <Text style={styles.legendTitle}>Legend</Text>
@@ -197,6 +190,41 @@ const styles = StyleSheet.create({
   cellLabel: {
     ...typography.caption,
     color: colors.text,
+  },
+  legend: {
+    marginTop: spacing.md,
+    paddingTop: spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  legendTitle: {
+    ...typography.bodySmall,
+    color: colors.text,
+    fontWeight: '600',
+    marginBottom: spacing.sm,
+  },
+  legendItems: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  legendColor: {
+    width: 16,
+    height: 16,
+    borderRadius: borderRadius.xs,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  legendText: {
+    ...typography.caption,
+    color: colors.textSecondary,
+  },
+});
     fontSize: 8,
   },
   legend: {
